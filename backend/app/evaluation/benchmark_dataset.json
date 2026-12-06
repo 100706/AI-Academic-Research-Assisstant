@@ -1,0 +1,41 @@
+{
+  "dataset_name": "researchmate_academic_benchmark_v1",
+  "samples": [
+    {
+      "question": "How does multi-head self-attention work in the Transformer architecture?",
+      "expected_answer": "Multi-head self-attention projects queries, keys, and values into multiple subspaces and computes scaled dot-product attention in parallel across heads.",
+      "source_file": "attention_overview.pdf",
+      "supporting_facts": [
+        "Multi-head self-attention projects queries keys and values into parallel subspaces",
+        "scaled dot-product attention computes weighted sums over value vectors"
+      ]
+    },
+    {
+      "question": "What are the main benefits and datasets evaluated for Retrieval-Augmented Generation?",
+      "expected_answer": "RAG combines a dense retriever with a sequence-to-sequence generator, reducing hallucination and improving factual grounding on Natural Questions and TriviaQA.",
+      "source_file": "rag_foundations.pdf",
+      "supporting_facts": [
+        "RAG combines dense passage retrieval with a parametric seq2seq generator",
+        "evaluated on Natural Questions and TriviaQA reducing factual hallucinations"
+      ]
+    },
+    {
+      "question": "Why does hybrid retrieval combine BM25 with dense vector search and cross-encoder reranking?",
+      "expected_answer": "Hybrid search combines BM25 lexical precision with dense semantic recall via Reciprocal Rank Fusion, while cross-encoder reranking jointly scores query-passage pairs for top-k precision.",
+      "source_file": "hybrid_retrieval_reranking.pdf",
+      "supporting_facts": [
+        "BM25 provides exact lexical matching while dense vectors capture semantic similarity",
+        "Reciprocal Rank Fusion merges ranked lists and cross-encoder reranking improves precision"
+      ]
+    },
+    {
+      "question": "What limitations and future work are identified for RAG systems?",
+      "expected_answer": "Key limitations include sensitivity to noisy retrieved passages, stale indexes, and context window limits; future work explores adaptive retrieval and fine-grained citation verification.",
+      "source_file": "rag_foundations.pdf",
+      "supporting_facts": [
+        "Limitations include noisy retrieved passages and context window budgets",
+        "Future work investigates adaptive retrieval and citation verification"
+      ]
+    }
+  ]
+}

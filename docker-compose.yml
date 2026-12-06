@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: researchmate-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      - DATABASE_URL=sqlite:///./data/researchmate.db
+      - DATA_DIR=./data
+      - UPLOAD_DIR=./data/uploads
+      - CHROMA_PERSIST_DIR=./data/chroma
+      - CORS_ORIGINS=["http://localhost:5173","http://localhost:3000","http://localhost"]
+    volumes:
+      - researchmate_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: researchmate-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  researchmate_data:

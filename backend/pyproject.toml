@@ -1,0 +1,10 @@
+[project]
+name = "researchmate-backend"
+version = "0.1.0"
+description = "Production-oriented AI Academic Research Assistant powered by RAG"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"

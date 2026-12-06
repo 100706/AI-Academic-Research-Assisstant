@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: researchmate
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DATA_DIR
+        value: /app/data
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+      - key: CHROMA_PERSIST_DIR
+        value: /app/data/chroma
+      - key: DATABASE_URL
+        value: sqlite:////app/data/researchmate.db
+      - key: STATIC_DIR
+        value: /app/static
+    disk:
+      name: researchmate-data
+      mountPath: /app/data
+      sizeGB: 5
